@@ -1,0 +1,20 @@
+#!/bin/sh
+
+source config.sh
+
+cd $LFS_SRC
+tar_ball=make-3.78.1.tar.gz
+dir_name=$(Get_dir $tar_ball)
+tar xzf $tar_ball
+
+# Begin deployment
+pushd $dir_name
+
+./configure
+make LDFLAGS=-static
+cp -v make $LFS/usr/bin
+
+popd
+
+# After deployment
+rm -rf $dir_name
