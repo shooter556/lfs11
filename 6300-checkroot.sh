@@ -34,7 +34,7 @@ else
 
       echo "Please note that the file system is currently mounted in"
       echo "read-only mode."
-      echo "
+      echo
       echo "I will start sulogin now. CTRL+D will reboot your system."
       /sbin/sulogin
       /reboot -f

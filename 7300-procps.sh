@@ -12,6 +12,7 @@ pushd $dir_name
 
 make CC=/usr/gcc2723/bin/gcc
 Sed_fly '/^XSCPT/s/$/#/' Makefile
+mkdir -p /usr/X11R6/bin
 make install
 
 popd

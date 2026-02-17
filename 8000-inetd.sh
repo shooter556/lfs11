@@ -67,6 +67,8 @@ esac
 EOF
 
 chmod 755 /etc/init.d/inetd
-cd /etc/rc2.d; ln -sv ../init.d/inetd S30inetd
-cd ../rc0.d; ln -sv ../init.d/inetd K30inetd
-cd ../rc6.d; ln -sv ../init.d/inetd K30 inetd
+cd /etc/rc2.d; ln -svf ../init.d/inetd S30inetd
+cd ../rc0.d; ln -svf ../init.d/inetd K30inetd
+cd ../rc6.d; ln -svf ../init.d/inetd K30inetd
+
+/etc/init.d/inetd start

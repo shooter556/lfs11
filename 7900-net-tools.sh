@@ -10,7 +10,7 @@ tar xzf $tar_ball
 # Begin deployment
 pushd $dir_name
 
-make
+yes "" | make
 make install
 
 popd
@@ -75,8 +75,8 @@ check_status
 # End /etc/init.d/ethnet
 EOF
 
-chmod 755 ethnet
-cd ../rc2.d; ln -sv ../init.d/ethnet S10ethnet
+chmod 755 /etc/init.d/ethnet
+cd /etc/rc2.d; ln -svf ../init.d/ethnet S10ethnet
 
 /etc/init.d/localnet
 /etc/init.d/ethnet

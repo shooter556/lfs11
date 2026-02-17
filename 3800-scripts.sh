@@ -129,13 +129,13 @@ EOF
 
 cd $LFS/etc/init.d
 chmod 755 reboot halt mountfs umountfs sendsignals rcS
-cd ../rc6.d; ln -s ../init.d/umountfs S90umountfs
-ln -s ../init.d/reboot S99reboot
-ln -s ../init.d/sendsignals S80sendsignals
-cd ../rc0.d; ln -s ../init.d/umountfs S90umountfs
-ln -s ../init.d/halt S99halt
-ln -s ../init.d/sendsignals S80sendsignals
-cd ../rcS.d; ln -s ../init.d/mountfs S10mountfs
+cd ../rc6.d; ln -svf ../init.d/umountfs S90umountfs
+ln -svf ../init.d/reboot S99reboot
+ln -svf ../init.d/sendsignals S80sendsignals
+cd ../rc0.d; ln -svf ../init.d/umountfs S90umountfs
+ln -svf ../init.d/halt S99halt
+ln -svf ../init.d/sendsignals S80sendsignals
+cd ../rcS.d; ln -svf ../init.d/mountfs S10mountfs
 
 mkswap /dev/hdb1
 cat > $LFS/etc/fstab << 'EOF'

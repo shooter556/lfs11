@@ -10,7 +10,6 @@ tar xzf $tar_ball
 # Begin deployment
 pushd $dir_name
 
-./configure
 make CC=/usr/gcc2723/bin/gcc
 make INSTALL=/bin/install install
 
@@ -118,6 +117,6 @@ esac
 EOF
 
 chmod 755 /etc/init.d/sysklogd
-cd /etc/rc2.d; ln -sv ../init.d/sysklogd S03sysklogd
-cd ../rc6.d; ln -sv ../init.d/sysklogd K90sysklogd
-cd ../rc0.d; ln -sv ../init.d/sysklogd K90sysklogd
+cd /etc/rc2.d; ln -svf ../init.d/sysklogd S03sysklogd
+cd ../rc6.d; ln -svf ../init.d/sysklogd K90sysklogd
+cd ../rc0.d; ln -svf ../init.d/sysklogd K90sysklogd

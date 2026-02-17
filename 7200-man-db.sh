@@ -11,8 +11,8 @@ tar xzf $tar_ball
 pushd $dir_name
 
 ./configure
-make
-make install
+make nls=off
+make nls=off install
 
 popd
 

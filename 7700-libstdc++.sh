@@ -12,6 +12,7 @@ pushd $dir_name
 
 ./configure
 make
+cd src
 ln -sv ../bits bits
 ln -sv ../backward backward
 ln -sv ../ext ext
@@ -19,6 +20,7 @@ ln -sv ../shadow shadow
 cp -v ../stl/bits/* bits
 cp -v ../stl/backward/* backward
 cp -v ../stl/ext/* ext
+cd ..
 make install
 
 popd
