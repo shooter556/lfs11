@@ -25,19 +25,15 @@ map=/boot/map
 install=/boot/boot.b
 prompt
 timeout=50
-image=/boot/vmlinuz-2.2.5-15
-    label=linux
-    root=/dev/hda5
-    read-only
 image=/boot/lfskernel
     label=lfs
-    root=/dev/hdb2
+    root=/dev/hda2
     read-only
 EOF
 
 mkdir -p /mnt/host
-mount -n /dev/hda5 /mnt/host
-cp -v /mnt/host/boot/lfskernel /boot
+mount -n /dev/hda1 /mnt/host
+cp -v /mnt/host/lfskernel /boot
 umount -n /mnt/host
 rm -rf /mnt/host
 

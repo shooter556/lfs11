@@ -11,8 +11,8 @@ tar xzf $tar_ball
 pushd $dir_name
 
 make
-cp -v ld86 /usr/bin
-cp -v as86 /usr/bin
+cp -v ld/ld86 /usr/bin
+cp -v as/as86 /usr/bin
 
 popd
 
