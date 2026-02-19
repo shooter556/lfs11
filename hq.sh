@@ -14,8 +14,8 @@ for script in $(ls | grep -E '^[0-9]{2}.*sh$'); do
                 exit 0
             fi
         fi
-        if expr "$script" : "31" > /dev/null || expr "$script" : "33" > /dev/null; then
-            echo "Terminated. This job needs to be run in lfs system."
+        if expr "$script" : "32" > /dev/null > /dev/null; then
+            echo "Terminated. From this job, switch to lfs system to continue."
             echo $script
             exit 0
         fi

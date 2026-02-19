@@ -17,14 +17,3 @@ touch status/$0-OK
 
 rm -v /usr/lib/gcc-lib
 /sbin/umount -n /mnt/host
-reboot -f
-
-echo "Glibc has been installed."
-echo "Before going forward, check if the dynamically linked binary in host can be executed normally."
-echo "# cd /mnt/host/bin"
-echo "# ./ls"
-echo
-echo "If it can be run correctly, remove the link and reboot."
-echo "# rm -v /usr/lib/gcc-lib"
-echo "# /sbin/umount -n /mnt/host"
-echo "# reboot -f"
