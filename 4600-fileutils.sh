@@ -20,4 +20,4 @@ popd
 
 # After deployment
 rm -rf $dir_name
-mv /bin/install /usr/bin
+mv /usr/bin/install /bin
