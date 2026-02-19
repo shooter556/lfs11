@@ -10,7 +10,6 @@ tar xzf $tar_ball
 # Begin deployment
 pushd $dir_name
 
-./configure
 cd lib
 make
 cd ../fdisk
@@ -31,7 +30,7 @@ cp -v swapon /sbin
 cp -v losetup /sbin
 cp -v *.8 /usr/man/man8
 rm -vf /sbin/swapoff
-ln -sv /sbin/swapon /sbin/swapoff
+ln -svf /sbin/swapon /sbin/swapoff
 cd ../sys-utils
 make dmseg
 make rdev
@@ -43,16 +42,20 @@ cp -v swapdev.8 /usr/man/man8
 cp -v ramsize.8 /usr/man/man8
 cp -v vidmode.8 /usr/man/man8
 cp -v rootflags.8 /usr/man/man8
-ln -sv /sbin/rdev /sbin/swapdev
-ln -sv /sbin/rdev /sbin/ramsize
-ln -sv /sbin/rdev /sbin/vidmode
-ln -sv /sbin/rdev /sbin/rootflags
+ln -svf /sbin/rdev /sbin/swapdev
+ln -svf /sbin/rdev /sbin/ramsize
+ln -svf /sbin/rdev /sbin/vidmode
+ln -svf /sbin/rdev /sbin/rootflags
 cd ../text-utils
 make more MOREHELPDIR=/usr/share/more
 cp more /usr/bin
 cp more.1 /usr/man/man1
 mkdir -p /usr/share/more
 cp -v more.help /usr/share/more
+cd ../disk-utils
+make mkswap
+cp -v mkswap /sbin
+cp -v mkswap.8 /usr/man/man8
 
 popd
 
