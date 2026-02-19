@@ -12,8 +12,7 @@ pushd $dir_name
 
 ./configure
 make
-sed 's|^bindir.*|bindir = /bin|g' src/Makefile > src/Makefile.bak
-mv -v src/Makefile.bak src/Makefile
+Sed_fly 's|^bindir.*|bindir = /bin|g' src/Makefile
 make install
 
 popd

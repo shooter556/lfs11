@@ -11,9 +11,7 @@ tar xzf $tar_ball
 pushd $dir_name
 
 ./configure
-mv lib/regex.c lib/regex.c.bak
-sed 's/re_max_failures/re_max_failures_sed/g' lib/regex.c.bak > lib/regex.c.sed
-mv lib/regex.c.sed lib/regex.c
+Sed_fly 's/re_max_failures/re_max_failures_sed/g' lib/regex.c
 make LDFLAGS=-static
 cp -v sed/sed $LFS/usr/bin
 

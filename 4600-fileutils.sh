@@ -12,8 +12,7 @@ pushd $dir_name
 
 ./configure
 make
-sed 's|^bindir.*|bindir = /bin|g; s|^sbindir.*|sbindir = /sbin|g; s|^sysconfdir.*|sysconfdir = /etc|g; s|^localstatedir.*|localstatedir = /var|g' Makefile > Makefile.tmp
-mv Makefile.tmp Makefile
+Sed_fly 's|^bindir.*|bindir = /bin|g; s|^sbindir.*|sbindir = /sbin|g; s|^sysconfdir.*|sysconfdir = /etc|g; s|^localstatedir.*|localstatedir = /var|g' Makefile
 make install
 
 popd

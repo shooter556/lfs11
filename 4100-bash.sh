@@ -12,8 +12,7 @@ pushd $dir_name
 
 ./configure --with-installed-readline
 make CC=/usr/gcc2723/bin/gcc
-sed 's|^bindir.*|bindir = /bin|g' Makefile > Makefile.tmp
-mv Makefile.tmp Makefile
+Sed_fly 's|^bindir.*|bindir = /bin|g' Makefile
 make install
 
 popd

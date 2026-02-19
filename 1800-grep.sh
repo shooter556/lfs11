@@ -11,8 +11,7 @@ tar xzf $tar_ball
 pushd $dir_name
 
 ./configure --disable-nls
-mv -v src/regex.c src/regex.c.bak
-sed 's/re_max_failures/re_max_failures_sed/g' src/regex.c.bak > src/regex.c
+Sed_fly 's/re_max_failures/re_max_failures_sed/g' src/regex.c
 make LDFLAGS=-static
 for i in egrep fgrep grep
 do

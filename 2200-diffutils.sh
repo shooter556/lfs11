@@ -11,8 +11,7 @@ tar xzf $tar_ball
 pushd $dir_name
 
 ./configure --disable-nls
-mv -v regex.c regex.c.bak
-sed 's/re_max_failures/re_max_failures_sed/g' regex.c.bak > regex.c
+Sed_fly 's/re_max_failures/re_max_failures_sed/g' regex.c
 make LDFLAGS=-static
 for i in cmp diff diff3 sdiff
 do
