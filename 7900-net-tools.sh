@@ -76,7 +76,9 @@ check_status
 EOF
 
 chmod 755 /etc/init.d/ethnet
-cd /etc/rc2.d; ln -svf ../init.d/ethnet S10ethnet
+cd /etc/rc2.d
+ln -svf ../init.d/ethnet S10ethnet
+ln -svf ../init.d/localnet S05localnet
 
 /etc/init.d/localnet
 /etc/init.d/ethnet
