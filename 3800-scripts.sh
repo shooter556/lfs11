@@ -3,7 +3,7 @@
 source config_lfs.sh
 
 cd $LFS/etc
-mkdir rc0.d rc1.d rc2.d rc3.d rc4.d rc5.d rc6.d init.d rcS.d
+mkdir -p rc0.d rc1.d rc2.d rc3.d rc4.d rc5.d rc6.d init.d rcS.d
 cd $LFS/tmp/sources
 tar xzf sysvinit-2.75.tar.gz
 cd sysvinit-2.75
@@ -128,7 +128,7 @@ check_status
 EOF
 
 cd $LFS/etc/init.d
-chmod 755 reboot halt mountfs umountfs sendsignals rcS
+chmod -v 755 reboot halt mountfs umountfs sendsignals rcS
 cd ../rc6.d; ln -svf ../init.d/umountfs S90umountfs
 ln -svf ../init.d/reboot S99reboot
 ln -svf ../init.d/sendsignals S80sendsignals
