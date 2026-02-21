@@ -1,11 +1,12 @@
 #!/bin/sh
+set -eu
 
 _SPINNER_PID=""
 
 Clean_spinner() {
     if [ -n "$_SPINNER_PID" ]; then
-        kill "$_SPINNER_PID" 2>/dev/null
-        wait "$_SPINNER_PID" 2>/dev/null
+        kill "$_SPINNER_PID" 2>/dev/null || :
+        wait "$_SPINNER_PID" 2>/dev/null || :
         printf "\r\033[K\033[?25h"
         _SPINNER_PID=""
     fi
@@ -27,7 +28,7 @@ Start_spinner() {
             i=1
             while [ $i -le $n ]; do
                 frame=$(echo -n "$frames" | cut -c $i)
-                printf "\r[%s] %s" "$frame" "$msg"
+                printf "\r%s %s" "$frame" "$msg"
                 tools/blink 100000
                 i=$((i + 1))
             done
