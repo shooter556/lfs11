@@ -20,14 +20,16 @@ popd
 rm -rf $dir_name
 
 cat > /etc/lilo.conf << 'EOF'
-boot=/dev/hda
-map=/boot/map
+boot=/dev/hdb
+disk=/dev/hdb
+    bios=0x80
+root=/dev/hda2
 install=/boot/boot.b
+map=/boot/map
 prompt
 timeout=50
 image=/boot/lfskernel
     label=lfs
-    root=/dev/hda2
     read-only
 EOF
 

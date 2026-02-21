@@ -15,3 +15,9 @@ export PATH=$PATH:/usr/local/bin:/usr/local/sbin
 
 alias ll='ls -la'
 EOF
+
+cat > /etc/fstab << 'EOF'
+/dev/hda1 none swap sw 0 0
+/dev/hda2 / ext2 defaults 0 1
+proc /proc proc defaults 0 0
+EOF
