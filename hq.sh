@@ -22,3 +22,6 @@ for script in $(ls | grep -E '^[0-9]{2}.*sh$'); do
         Run $script
     fi
 done
+
+echo "Check /etc/lilo.conf and /etc/fstab, and run lilo command to install lilo to lfs harddisk."
+echo "And the disk can be bootable individually."
