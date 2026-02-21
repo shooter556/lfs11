@@ -13,7 +13,9 @@ Clean_spinner() {
 }
 
 Stop_spinner() {
+    local status="${1:-OK}"
     Clean_spinner
+    printf "%s\n" "${status}"
     trap - INT TERM EXIT
 }
 
@@ -68,13 +70,12 @@ Run() {
         fi
         if [ $? -eq 0 ]; then
             touch $status_dir/$script-OK
-            echo "OK"
+            Stop_spinner "OK"
         else
             touch $status_dir/$script-NG
-            echo "NG, terminated"
+            Stop_spinner "NG, terminated"
             exit 1
         fi
-        Stop_spinner
     fi
 }
 
