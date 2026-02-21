@@ -10,9 +10,11 @@ tar xzf $tar_ball
 # Begin deployment
 pushd $dir_name
 
-./configure
+./configure --with-db=gdbm
+Sed_fly '/^extern char \*strsep/s/^/\/\//' include/manconfig.h
 make nls=off
-make nls=off install
+Sed_fly '/^man_install_flags/s/-o man/-o root/' include/Defines
+make install
 
 popd
 
