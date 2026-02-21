@@ -1,22 +1,32 @@
 #!/bin/sh
+set -eu
 
 _SPINNER_PID=""
+_SPIN_START_TIME=0
 
 Clean_spinner() {
     if [ -n "$_SPINNER_PID" ]; then
-        kill "$_SPINNER_PID" 2>/dev/null
-        wait "$_SPINNER_PID" 2>/dev/null
+        kill "$_SPINNER_PID" 2>/dev/null || :
+        wait "$_SPINNER_PID" 2>/dev/null || :
         printf "\r\033[K\033[?25h"
         _SPINNER_PID=""
     fi
 }
 
 Stop_spinner() {
+    local status="${1:-OK}"
+    local end_time=$SECONDS
+    local duration=$((end_time - _SPIN_START_TIME))
+    local min=$((duration / 60))
+    local sec=$((duration % 60))
+    local time_str=$(printf "%dm%ds" "$min" "$sec")
     Clean_spinner
+    printf "%s (%s)\n" "${status}" "${time_str}"
     trap - INT TERM EXIT
 }
 
 Start_spinner() {
+    _SPIN_START_TIME=$SECONDS
     local msg="${1:-Processing...}"
     local frames='/-\|'
     local n=$(echo -n "$frames" | wc -c | awk '{print $1}')
@@ -27,7 +37,7 @@ Start_spinner() {
             i=1
             while [ $i -le $n ]; do
                 frame=$(echo -n "$frames" | cut -c $i)
-                printf "\r[%s] %s" "$frame" "$msg"
+                printf "\r%s %s" "$frame" "$msg"
                 tools/blink 100000
                 i=$((i + 1))
             done
@@ -67,13 +77,12 @@ Run() {
         fi
         if [ $? -eq 0 ]; then
             touch $status_dir/$script-OK
-            echo "OK"
+            Stop_spinner "OK"
         else
             touch $status_dir/$script-NG
-            echo "NG, terminated"
+            Stop_spinner "NG, terminated"
             exit 1
         fi
-        Stop_spinner
     fi
 }
 
