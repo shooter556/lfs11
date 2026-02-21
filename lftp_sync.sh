@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+set -eu
 
 source config.sh
 

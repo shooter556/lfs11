@@ -1,4 +1,5 @@
 #!/bin/sh
+set -eu
 
 SWAP_PAR="/dev/hdb1"
 ROOT_PAR="/dev/hdb2"

@@ -1,4 +1,5 @@
 #!/bin/sh
+set -eu
 
 source config_lfs.sh
 
