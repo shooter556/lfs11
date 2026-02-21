@@ -1,5 +1,4 @@
 #!/bin/sh
-set -eu
 
 _SPINNER_PID=""
 
