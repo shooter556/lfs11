@@ -1,5 +1,4 @@
 #!/bin/sh
-set -eu
 
 #This script doesn't need to source any file
 #This script shouldn't quote any other external var(s)
