@@ -87,7 +87,7 @@ Run() {
 }
 
 Get_dir() {
-    local tar_bal=$1
+    local tar_ball=$1
     echo $(tar tzvf $tar_ball | head -1 | awk '{print $NF}' | sed 's|^\(\./\)\?\([^/]*\)/.*|\2|')
 }
 
