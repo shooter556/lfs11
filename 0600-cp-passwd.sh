@@ -3,5 +3,5 @@ set -eu
 
 source config.sh
 
-head -1 /etc/passwd > $LFS/etc/passwd
-head -1 /etc/group > $LFS/etc/group
+grep ^root /etc/passwd > $LFS/etc/passwd
+grep ^root /etc/group > $LFS/etc/group
