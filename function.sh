@@ -91,6 +91,11 @@ Get_dir() {
     echo $(tar tzvf $tar_ball | head -1 | awk '{print $NF}' | sed 's|^\(\./\)\?\([^/]*\)/.*|\2|')
 }
 
+Get_src_file() {
+    local script_name=$(basename "$1")
+    echo "$script_name" | sed 's/[0-9]*-//;s/\.sh//'
+}
+
 Sed_fly() {
     local args="$1"
     local file="$2"
