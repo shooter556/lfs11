@@ -4,7 +4,7 @@ set -eu
 source config.sh
 
 cd $LFS_SRC
-tar_ball=make-3.78.1.tar.gz
+tar_ball=$(ls $(Get_src_file $0)*)
 dir_name=$(Get_dir $tar_ball)
 tar xzf $tar_ball
 

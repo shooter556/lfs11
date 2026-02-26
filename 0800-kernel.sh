@@ -4,7 +4,7 @@ set -eu
 source config.sh
 
 cd $LFS_SRC
-tar_ball=linux-2.2.13.tar.gz
+tar_ball=$(ls $(Get_src_file "linux")*)
 dir_name=$(Get_dir $tar_ball)
 tar xzf $tar_ball
 
